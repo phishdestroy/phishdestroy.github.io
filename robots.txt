@@ -1,2 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /trustname-evidence/screenshots/
+
+Sitemap: https://phishdestroy.github.io/sitemap.xml
+Sitemap: https://phishdestroy.github.io/destroylist/sitemap.xml
+Sitemap: https://phishdestroy.github.io/nicenic-evidence/sitemap.xml
+Sitemap: https://phishdestroy.github.io/namesilo-evidence/sitemap.xml
+Sitemap: https://phishdestroy.github.io/shortdot-evidence/sitemap.xml
+Sitemap: https://phishdestroy.github.io/trustname-evidence/sitemap.xml
+Sitemap: https://phishdestroy.github.io/TgWitness/sitemap.xml
+Sitemap: https://phishdestroy.github.io/DO-NOT-USE-xmrwallet-com/sitemap.xml
