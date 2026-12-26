@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "check-domains",
+      "type": "skill-md",
+      "description": "Check up to 25 domains against PhishDestroy in one call and report each record status with its date and report link, without treating a missing record as safe.",
+      "url": "/.well-known/agent-skills/check-domains/SKILL.md",
+      "digest": "sha256:4e5345797fd682655dcbd2b91099de9330b34071a6948eba5adcf034974df167"
+    },
+    {
+      "name": "triage-suspicious-message",
+      "type": "skill-md",
+      "description": "Check a suspicious e-mail, SMS or chat message for phishing links - unwrap redirect wrappers, flag lookalike domains and look the domains up in PhishDestroy while sending only domain names.",
+      "url": "/.well-known/agent-skills/triage-suspicious-message/SKILL.md",
+      "digest": "sha256:8d6fcde417696f2a46f8e2764119d240165d94790de557bdfaef2a62f1b2413b"
+    },
+    {
+      "name": "get-domain-threat-report",
+      "type": "skill-md",
+      "description": "Retrieve a timestamped PhishDestroy evidence record for a domain and distinguish stored observations from current live state.",
+      "url": "/.well-known/agent-skills/get-domain-threat-report/SKILL.md",
+      "digest": "sha256:d03e2a596584a805c020512875219760279cb0cb476bb183763b4bf460820b22"
+    },
+    {
+      "name": "audit-pdf-redaction",
+      "type": "skill-md",
+      "description": "Check a PDF for failed redaction offline - text left under black boxes, hidden layers, leaking metadata, outdated PDF software and signature problems - with the PDFWitness command-line tool.",
+      "url": "/.well-known/agent-skills/audit-pdf-redaction/SKILL.md",
+      "digest": "sha256:e0ab38ad690962434a4e1a95438cb6a3758b177116faada634b6f6780a1a399a"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2026-07-28",
+  "serverInfo": {
+    "name": "phishdestroy-cti",
+    "title": "PhishDestroy CTI",
+    "version": "2.1.0"
+  },
+  "description": "Read-only access to timestamped phishing-domain evidence and current PhishDestroy statistics.",
+  "iconUrl": "https://phishdestroy.io/assets/images/logo.webp",
+  "documentationUrl": "https://phishdestroy.io/api/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://phishdestroy.io/api/mcp.php"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_platform_stats",
+      "title": "Get platform statistics",
+      "description": "Return current report-database counters with definitions and source timestamps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_cti_stats",
+      "title": "Get CTI aggregates",
+      "description": "Return CTI aggregates with confirmed takedowns separated from latest-check unavailability.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_domain_report",
+      "title": "Get stored domain report",
+      "description": "Return the stored evidence record and report links for one domain. With detail, sections, max_chars or cursor the answer is a compact JSON report (phishdestroy.domain-report.v1, schema https://phishdestroy.io/api/schemas/domain-report.v1.json).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain name without a path (Unicode names are accepted with the compact arguments)."
+          },
+          "detail": {
+            "type": "string",
+            "enum": ["summary", "evidence", "full"],
+            "description": "Compact report depth. summary: status, assessment, verdicts, availability, takedown, links. evidence: adds registration and paged observations. full: adds machine-generated analysis and untrusted page text."
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["record", "assessment", "third_party", "signals", "availability", "takedown", "registration", "observations", "evidence", "analysis", "page_content", "limits"]
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Only these sections (record is the status, page_content is untrusted text from the site)."
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 200000,
+            "description": "Upper bound for the JSON size; pages are shortened and optional sections dropped first, with truncated, omitted_sections and continue in the answer."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "observations.next_cursor from a previous answer."
+          }
+        },
+        "required": ["domain"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lookup_domains",
+      "title": "Check many domains",
+      "description": "Check up to 25 domains in one call: record status per domain (listed, not_found, removed, withdrawn) with the report URL, first-recorded time and confirmed takedown. not_found is not a safety verdict. Unicode names, URLs and defanged [.] input are normalised; invalid entries are listed separately. For evidence call get_domain_report with detail summary. Schema: https://phishdestroy.io/api/schemas/domain-lookup.v1.json.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "minItems": 1,
+            "maxItems": 25,
+            "description": "Domain names (URLs are accepted; only the host is used)."
+          }
+        },
+        "required": ["domains"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "probe_domain",
+      "title": "Probe domain liveness",
+      "description": "Run a rate-limited live HTTP probe for a public domain. Liveness is not a safety verdict.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Public domain name without a path."
+          }
+        },
+        "required": ["domain"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search",
+      "title": "Search published reports",
+      "description": "Search published PhishDestroy domain reports by a domain (exact; URLs and defanged input accepted), the start of a domain name (3+ characters) or an impersonated brand as stored (e.g. Coinbase, MetaMask). Returns up to 20 results (id = domain, title with the first-recorded date, url = report page), newest brand matches first. Read one with fetch. An empty result is not a safety verdict.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 253,
+            "description": "Domain, start of a domain name, or brand name."
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "fetch",
+      "title": "Read a report",
+      "description": "Read one PhishDestroy domain report found with search (id = domain): record status, assessment, third-party verdicts with dates, availability, takedown and evidence links, as text and JSON (phishdestroy.domain-report.v1, detail summary).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 300,
+            "description": "The id of a search result (a domain)."
+          }
+        },
+        "required": ["id"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "name": "check_domain",
+      "title": "Check a domain",
+      "description": "Check one domain in PhishDestroy and explain the record, its evidence and dates.",
+      "arguments": [
+        {
+          "name": "domain",
+          "description": "Domain or URL (only the host is used).",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "check_domains",
+      "title": "Check a list of domains",
+      "description": "Check up to 25 domains in one call and summarise which ones PhishDestroy lists.",
+      "arguments": [
+        {
+          "name": "domains",
+          "description": "Domains separated by spaces, commas or new lines.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "triage_message",
+      "title": "Triage a suspicious message",
+      "description": "Step-by-step check of a suspicious e-mail, SMS or chat message: links, lookalike domains, PhishDestroy records. The message stays in the conversation; only domain names are sent.",
+      "arguments": []
+    }
+  ]
+}

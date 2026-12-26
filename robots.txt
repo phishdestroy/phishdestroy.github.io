@@ -1,4 +1,6 @@
+# AI-use preferences, same policy as https://phishdestroy.io/robots.txt
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Disallow: /trustname-evidence/screenshots/
 
@@ -10,3 +12,4 @@ Sitemap: https://phishdestroy.github.io/shortdot-evidence/sitemap.xml
 Sitemap: https://phishdestroy.github.io/trustname-evidence/sitemap.xml
 Sitemap: https://phishdestroy.github.io/TgWitness/sitemap.xml
 Sitemap: https://phishdestroy.github.io/DO-NOT-USE-xmrwallet-com/sitemap.xml
+Sitemap: https://phishdestroy.github.io/taylor-wessing-data-breach-toolkit/sitemap.xml
