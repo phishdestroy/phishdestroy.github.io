@@ -1,0 +1,66 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "PhishDestroy on GitHub",
+    "identifier": "did:web:phishdestroy.github.io",
+    "documentationUrl": "https://phishdestroy.github.io/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:phishdestroy.github.io:cti:mcp",
+      "displayName": "PhishDestroy Threat Intelligence MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://phishdestroy.github.io/.well-known/mcp/server-card.json",
+      "description": "Read-only Streamable HTTP MCP server for timestamped phishing-domain reports, search, and platform statistics.",
+      "representativeQueries": [
+        "Check whether PhishDestroy has recorded a phishing report for a domain.",
+        "Retrieve current PhishDestroy threat-intelligence statistics.",
+        "Search published PhishDestroy phishing evidence records."
+      ]
+    },
+    {
+      "identifier": "urn:air:phishdestroy.github.io:cti:a2a",
+      "displayName": "PhishDestroy CTI A2A Agent",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://phishdestroy.github.io/.well-known/agent-card.json",
+      "description": "Agent-to-agent JSON-RPC interface for batch phishing domain checks and statistics.",
+      "representativeQueries": [
+        "Ask PhishDestroy CTI agent to check a list of suspicious domains.",
+        "Fetch structured takedown status for a flagged domain."
+      ]
+    },
+    {
+      "identifier": "urn:air:phishdestroy.github.io:tools/skills:skills",
+      "displayName": "PhishDestroy GitHub Pages Agent Skills Index",
+      "type": "application/json",
+      "url": "https://phishdestroy.github.io/.well-known/agent-skills/index.json",
+      "description": "Verified SKILL.md discovery index for PDFWitness v2.0, TgWitness, and Destroylist.",
+      "representativeQueries": [
+        "How do I audit a PDF offline for fake black-box redactions and CVEs with PDFWitness?",
+        "How do I use Destroylist phishing blocklists or TgWitness?"
+      ]
+    },
+    {
+      "identifier": "urn:air:phishdestroy.github.io:pdfwitness/docs:llms",
+      "displayName": "PDFWitness v2.0 Offline PDF Forensics Context",
+      "type": "text/plain",
+      "url": "https://phishdestroy.github.io/taylor-wessing-data-breach-toolkit/llms.txt",
+      "description": "Machine-readable specification for PDFWitness v2.0 offline PDF redaction, PKCS#7/eIDAS signature, and 31-rule CVE auditing.",
+      "representativeQueries": [
+        "What CVEs and PDF redaction failure modes does PDFWitness v2.0 detect?",
+        "Summarize the Taylor Wessing and Valve GDPR Art. 15 PDF forensic benchmark."
+      ]
+    },
+    {
+      "identifier": "urn:air:phishdestroy.github.io:api/catalog:linkset",
+      "displayName": "PhishDestroy Public API Catalog",
+      "type": "application/linkset+json",
+      "url": "https://phishdestroy.io/.well-known/api-catalog",
+      "description": "RFC 9727 linkset of PhishDestroy public threat-intelligence APIs and specifications.",
+      "representativeQueries": [
+        "List PhishDestroy public API endpoints and OpenAPI descriptions.",
+        "Find the public domain-lookup API for PhishDestroy."
+      ]
+    }
+  ]
+}

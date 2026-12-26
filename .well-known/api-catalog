@@ -1,0 +1,34 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.destroy.tools/",
+      "service-doc": [
+        {
+          "href": "https://phishdestroy.io/api/",
+          "type": "text/html"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://phishdestroy.io/.well-known/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://phishdestroy.io/api/stats.php",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://phishdestroy.io/",
+      "api-catalog": [
+        {
+          "href": "https://phishdestroy.io/.well-known/api-catalog",
+          "type": "application/linkset+json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "PhishDestroy",
+    "domain": "phishdestroy.github.io"
+  },
+  "agent": {
+    "protocols": [
+      {
+        "type": "mcp",
+        "endpoint": "https://phishdestroy.io/api/mcp.php",
+        "description": "Read-only PhishDestroy threat-intelligence MCP server (domain reports, search, live statistics)."
+      },
+      {
+        "type": "a2a",
+        "endpoint": "https://phishdestroy.io/api/a2a.php",
+        "description": "Read-only PhishDestroy CTI A2A JSON-RPC agent for batch domain checks."
+      }
+    ]
+  },
+  "apis": [
+    {
+      "type": "rest",
+      "url": "https://api.destroy.tools/",
+      "description": "Free public API for checking domains against PhishDestroy threat intelligence."
+    }
+  ],
+  "web": {}
+}

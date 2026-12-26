@@ -1,0 +1,48 @@
+{
+  "specVersion": "1.0",
+  "name": "PhishDestroy CTI Agent",
+  "version": "2.1.0",
+  "description": "Read-only access to timestamped phishing-domain reports, current platform statistics, and public evidence links published by PhishDestroy.",
+  "supportedInterfaces": [
+    {
+      "url": "https://phishdestroy.io/api/a2a.php",
+      "transport": "JSONRPC",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "domain_report",
+      "name": "Check Domains",
+      "description": "Check up to 25 domains named in a message for stored PhishDestroy detection status, first-recorded date, takedown state, and public report link.",
+      "tags": [
+        "phishing",
+        "domains",
+        "threat-intelligence"
+      ]
+    },
+    {
+      "id": "platform_stats",
+      "name": "Get Platform Statistics",
+      "description": "Return current tracked, alive, and confirmed-takedown counters with source timestamps.",
+      "tags": [
+        "statistics",
+        "threat-intelligence"
+      ]
+    }
+  ]
+}
